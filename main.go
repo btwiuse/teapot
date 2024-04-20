@@ -1,0 +1,58 @@
+package main
+
+import (
+	"context"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"nhooyr.io/websocket"
+	"os"
+
+	"github.com/webteleport/utils"
+	wtf "github.com/webteleport/webteleport/transport/websocket"
+)
+
+func main() {
+	ctx := context.TODO()
+	addr := "wss://ufo.k0s.io?x-websocket-upgrade=1"
+	ln, err := wtf.Listen(ctx, addr)
+	if err != nil {
+		println("listen failed")
+		return
+	}
+	log.Println("https://" + ln.Addr().String())
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", teapot)
+	http.Serve(ln, utils.GinLoggerMiddleware(mux))
+}
+
+func teapot(w http.ResponseWriter, r *http.Request) {
+	http.Error(w, http.StatusText(418), 418)
+}
+
+func test() {
+	println(os.Getenv("hi"))
+	println("hi")
+	ctx := context.TODO()
+	addr := "wss://ufo.k0s.io?x-websocket-upgrade=1"
+	get(addr)
+	wsconn, _, err := websocket.Dial(ctx, addr, nil)
+	if err != nil {
+		println("ws dial error")
+		return
+	}
+	conn := websocket.NetConn(ctx, wsconn, websocket.MessageBinary)
+	io.Copy(os.Stdout, conn)
+	println("hi")
+	select {}
+}
+
+func get(addr string) {
+	req, err := http.NewRequest("GET", "addr", nil)
+	req.Header.Add("js.fetch:mode", "cors")
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+}
