@@ -6,17 +6,17 @@ import (
 	"io"
 	"log"
 	"net/http"
-	"nhooyr.io/websocket"
+	ws "nhooyr.io/websocket"
 	"os"
 
 	"github.com/webteleport/utils"
-	wtf "github.com/webteleport/webteleport/transport/websocket"
+	"github.com/webteleport/webteleport/transport/websocket"
 )
 
 func main() {
 	ctx := context.TODO()
-	addr := "wss://ufo.k0s.io?x-websocket-upgrade=1"
-	ln, err := wtf.Listen(ctx, addr)
+	addr := "wss://pub.webtransport.fun/?x-websocket-upgrade=1"
+	ln, err := websocket.Listen(ctx, addr)
 	if err != nil {
 		println("listen failed")
 		return
@@ -37,12 +37,12 @@ func test() {
 	ctx := context.TODO()
 	addr := "wss://ufo.k0s.io?x-websocket-upgrade=1"
 	get(addr)
-	wsconn, _, err := websocket.Dial(ctx, addr, nil)
+	wsconn, _, err := ws.Dial(ctx, addr, nil)
 	if err != nil {
 		println("ws dial error")
 		return
 	}
-	conn := websocket.NetConn(ctx, wsconn, websocket.MessageBinary)
+	conn := ws.NetConn(ctx, wsconn, ws.MessageBinary)
 	io.Copy(os.Stdout, conn)
 	println("hi")
 	select {}
