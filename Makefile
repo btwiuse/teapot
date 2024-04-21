@@ -3,4 +3,3 @@ all:
 
 www:
 	cp -r /usr/lib/go/misc/wasm ./www
-	ln -s wasm_exec.html www/index.html
