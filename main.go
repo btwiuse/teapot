@@ -6,16 +6,19 @@ import (
 	"io"
 	"log"
 	"net/http"
-	ws "nhooyr.io/websocket"
 	"os"
+
+	ws "nhooyr.io/websocket"
 
 	"github.com/webteleport/utils"
 	"github.com/webteleport/webteleport/transport/websocket"
 )
 
+var Pathname = "/teapot"
+
 func main() {
 	ctx := context.TODO()
-	addr := "wss://pub.webtransport.fun/?x-websocket-upgrade=1"
+	addr := fmt.Sprintf("wss://pub.webtransport.fun%s?x-websocket-upgrade=1", Pathname)
 	ln, err := websocket.Listen(ctx, addr)
 	if err != nil {
 		println("listen failed")
