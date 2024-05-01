@@ -4,13 +4,15 @@ go 1.22.2
 
 require (
 	github.com/webteleport/utils v0.2.14
-	github.com/webteleport/webteleport v0.5.16
+	github.com/webteleport/webteleport v0.5.24
 	nhooyr.io/websocket v1.8.11
 )
 
 require (
+	github.com/btwiuse/wsconn v0.0.1 // indirect
 	github.com/felixge/httpsnoop v1.0.3 // indirect
 	github.com/gorilla/handlers v1.5.2 // indirect
+	github.com/gorilla/websocket v1.5.1 // indirect
 	github.com/hashicorp/yamux v0.1.1 // indirect
 	github.com/mattn/go-isatty v0.0.20 // indirect
 	github.com/miekg/dns v1.1.59 // indirect
