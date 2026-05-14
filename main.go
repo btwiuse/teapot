@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"os"
 
-	ws "nhooyr.io/websocket"
+	ws "github.com/coder/websocket"
 
 	"github.com/webteleport/utils"
 	"github.com/webteleport/webteleport/transport/websocket"
