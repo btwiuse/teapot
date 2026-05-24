@@ -13,13 +13,30 @@ import (
 	"github.com/webteleport/utils"
 	"github.com/webteleport/webteleport/transport/websocket"
 	"github.com/webteleport/webteleport/transport/webtransport"
+	"github.com/webteleport/webteleport"
 )
 
 var Pathname = "/teapot"
 
 func main() {
-	WebSocket()
+	// WebSocket()
 	// WebTransport()
+	// Auto("https://pub.webtransport.fun")
+	Auto("https://hk.k0s.io:444")
+}
+
+func Auto(relayURL string) {
+        ctx := context.TODO()
+        addr := relayURL + Pathname
+        ln, err := webteleport.Listen(ctx, addr)
+        if err != nil {
+                println("listen failed")
+                return
+        }
+        log.Println("https://" + ln.Addr().String())
+        mux := http.NewServeMux()
+        mux.HandleFunc("/", teapot)
+        http.Serve(ln, utils.GinLoggerMiddleware(mux))
 }
 
 func WebSocket() {
@@ -27,7 +44,7 @@ func WebSocket() {
         addr := fmt.Sprintf("wss://pub.webtransport.fun%s?x-websocket-upgrade=1", Pathname)
         ln, err := websocket.Listen(ctx, addr)
         if err != nil {
-                println("listen failed")
+                println("listen ws failed")
                 return
         }
         log.Println("https://" + ln.Addr().String())
@@ -41,7 +58,7 @@ func WebTransport() {
 	addr := fmt.Sprintf("https://hk.k0s.io:443%s?x-webtransport-upgrade=1", Pathname)
 	ln, err := webtransport.Listen(ctx, addr)
 	if err != nil {
-		log.Println("listen failed:", err)
+		log.Println("listen wt failed:", err)
 		return
 	}
 	log.Println("https://" + ln.Addr().String())

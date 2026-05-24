@@ -7,13 +7,14 @@ go 1.25
 require (
 	github.com/coder/websocket v1.8.14
 	github.com/webteleport/utils v0.2.19-alpha.10
-	github.com/webteleport/webteleport v0.5.40-alpha.15
+	github.com/webteleport/webteleport v0.5.41
 )
 
 require (
 	github.com/btwiuse/version v0.0.2 // indirect
 	github.com/btwiuse/wsconn v0.0.6 // indirect
 	github.com/dunglas/httpsfv v1.1.0 // indirect
+	github.com/ebi-yade/altsvc-go v0.1.2-0.20220921153119-0c9cfefbad86 // indirect
 	github.com/felixge/httpsnoop v1.0.3 // indirect
 	github.com/gorilla/handlers v1.5.2 // indirect
 	github.com/gorilla/websocket v1.5.3 // indirect
