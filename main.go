@@ -12,16 +12,36 @@ import (
 
 	"github.com/webteleport/utils"
 	"github.com/webteleport/webteleport/transport/websocket"
+	"github.com/webteleport/webteleport/transport/webtransport"
 )
 
 var Pathname = "/teapot"
 
 func main() {
+	WebSocket()
+	// WebTransport()
+}
+
+func WebSocket() {
+        ctx := context.TODO()
+        addr := fmt.Sprintf("wss://pub.webtransport.fun%s?x-websocket-upgrade=1", Pathname)
+        ln, err := websocket.Listen(ctx, addr)
+        if err != nil {
+                println("listen failed")
+                return
+        }
+        log.Println("https://" + ln.Addr().String())
+        mux := http.NewServeMux()
+        mux.HandleFunc("/", teapot)
+        http.Serve(ln, utils.GinLoggerMiddleware(mux))
+}
+
+func WebTransport() {
 	ctx := context.TODO()
-	addr := fmt.Sprintf("wss://pub.webtransport.fun%s?x-websocket-upgrade=1", Pathname)
-	ln, err := websocket.Listen(ctx, addr)
+	addr := fmt.Sprintf("https://hk.k0s.io:443%s?x-webtransport-upgrade=1", Pathname)
+	ln, err := webtransport.Listen(ctx, addr)
 	if err != nil {
-		println("listen failed")
+		log.Println("listen failed:", err)
 		return
 	}
 	log.Println("https://" + ln.Addr().String())
