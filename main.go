@@ -11,9 +11,9 @@ import (
 	ws "github.com/coder/websocket"
 
 	"github.com/webteleport/utils"
+	"github.com/webteleport/webteleport"
 	"github.com/webteleport/webteleport/transport/websocket"
 	"github.com/webteleport/webteleport/transport/webtransport"
-	"github.com/webteleport/webteleport"
 )
 
 var Pathname = "/teapot"
@@ -26,36 +26,36 @@ func main() {
 }
 
 func Auto(relayURL string) {
-        ctx := context.TODO()
-        addr := relayURL + Pathname
-        ln, err := webteleport.Listen(ctx, addr)
-        if err != nil {
-                println("listen failed")
-                return
-        }
-        log.Println("https://" + ln.Addr().String())
-        mux := http.NewServeMux()
-        mux.HandleFunc("/", teapot)
-        http.Serve(ln, utils.GinLoggerMiddleware(mux))
+	ctx := context.TODO()
+	addr := relayURL + Pathname
+	ln, err := webteleport.Listen(ctx, addr)
+	if err != nil {
+		println("listen failed")
+		return
+	}
+	log.Println("https://" + ln.Addr().String())
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", teapot)
+	http.Serve(ln, utils.GinLoggerMiddleware(mux))
 }
 
 func WebSocket() {
-        ctx := context.TODO()
-        addr := fmt.Sprintf("wss://pub.webtransport.fun%s?x-websocket-upgrade=1", Pathname)
-        ln, err := websocket.Listen(ctx, addr)
-        if err != nil {
-                println("listen ws failed")
-                return
-        }
-        log.Println("https://" + ln.Addr().String())
-        mux := http.NewServeMux()
-        mux.HandleFunc("/", teapot)
-        http.Serve(ln, utils.GinLoggerMiddleware(mux))
+	ctx := context.TODO()
+	addr := fmt.Sprintf("https://pub.webtransport.fun%s?x-websocket-upgrade=1", Pathname)
+	ln, err := websocket.Listen(ctx, addr)
+	if err != nil {
+		println("listen ws failed")
+		return
+	}
+	log.Println("https://" + ln.Addr().String())
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", teapot)
+	http.Serve(ln, utils.GinLoggerMiddleware(mux))
 }
 
 func WebTransport() {
 	ctx := context.TODO()
-	addr := fmt.Sprintf("https://hk.k0s.io:443%s?x-webtransport-upgrade=1", Pathname)
+	addr := fmt.Sprintf("https://hk.k0s.io:444%s?x-webtransport-upgrade=1", Pathname)
 	ln, err := webtransport.Listen(ctx, addr)
 	if err != nil {
 		log.Println("listen wt failed:", err)
