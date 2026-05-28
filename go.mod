@@ -12,7 +12,7 @@ require (
 )
 
 require (
-	github.com/coder/websocket v1.8.14
+	github.com/btwiuse/wsdial v0.1.0
 	github.com/webteleport/utils v0.2.19
 	github.com/webteleport/webteleport v0.5.43-alpha.4
 )
@@ -24,9 +24,9 @@ require (
 	github.com/beorn7/perks v1.0.1 // indirect
 	github.com/btwiuse/version v0.0.2 // indirect
 	github.com/btwiuse/wsconn v0.0.6 // indirect
-	github.com/btwiuse/wsdial v0.1.0 // indirect
 	github.com/btwiuse/x-parity-wss v0.0.6 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
+	github.com/coder/websocket v1.8.14 // indirect
 	github.com/davidlazar/go-crypto v0.0.0-20200604182044-b73af7476f6c // indirect
 	github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.0 // indirect
 	github.com/dunglas/httpsfv v1.1.0 // indirect

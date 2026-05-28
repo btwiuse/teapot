@@ -6,9 +6,10 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"net/url"
 	"os"
 
-	ws "github.com/coder/websocket"
+	"github.com/btwiuse/wsdial"
 
 	"github.com/webteleport/utils"
 	"github.com/webteleport/webteleport"
@@ -91,12 +92,12 @@ func test(relayURL string) {
 	ctx := context.TODO()
 	addr := relayURL + "?x-websocket-upgrade=1"
 	get(addr)
-	wsconn, _, err := ws.Dial(ctx, addr, nil)
+	u, _ := url.Parse(addr)
+	conn, err := wsdial.Dial(ctx, u, nil)
 	if err != nil {
 		println("ws dial error")
 		return
 	}
-	conn := ws.NetConn(ctx, wsconn, ws.MessageBinary)
 	io.Copy(os.Stdout, conn)
 	println("hi")
 	select {}
