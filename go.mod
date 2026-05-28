@@ -7,7 +7,7 @@ go 1.25.7
 replace github.com/libp2p/go-libp2p => github.com/btwiuse/go-libp2p v0.33.3
 
 require (
-	github.com/btwiuse/wsport v0.0.10
+	github.com/btwiuse/wsport v0.0.11
 	github.com/libp2p/go-libp2p v0.48.0
 )
 
@@ -24,6 +24,7 @@ require (
 	github.com/beorn7/perks v1.0.1 // indirect
 	github.com/btwiuse/version v0.0.2 // indirect
 	github.com/btwiuse/wsconn v0.0.6 // indirect
+	github.com/btwiuse/wsdial v0.1.0 // indirect
 	github.com/btwiuse/x-parity-wss v0.0.6 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/davidlazar/go-crypto v0.0.0-20200604182044-b73af7476f6c // indirect
