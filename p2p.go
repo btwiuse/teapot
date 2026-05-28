@@ -3,22 +3,11 @@ package main
 import (
 	"fmt"
 	"log"
-	"os"
 
 	"github.com/btwiuse/wsport"
 	"github.com/libp2p/go-libp2p"
 	"github.com/libp2p/go-libp2p/core/host"
 )
-
-func getEnv(key, def string) string {
-	if v := os.Getenv(key); v != "" {
-		return v
-	}
-	return def
-}
-
-// var RELAY = getEnv("RELAY", "https://hk.k0s.io")
-var RELAY = getEnv("RELAY", "https://pub.webtransport.fun")
 
 func newHost(addr string) host.Host {
 	host, err := libp2p.New(
@@ -31,9 +20,9 @@ func newHost(addr string) host.Host {
 	return host
 }
 
-func P2P() {
+func P2P(relayURL string) {
 	log.SetFlags(log.LstdFlags | log.Llongfile)
-	addr := fmt.Sprintf("%s%s", RELAY, Pathname)
+	addr := fmt.Sprintf("%s%s", relayURL, Pathname)
 	host := newHost(addr)
 
 	fmt.Println("listening addresses:")

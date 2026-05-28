@@ -18,12 +18,25 @@ import (
 
 var Pathname = "/teapot"
 
+var RELAY = getEnv(
+	"RELAY",
+	"https://hk.k0s.io:444",
+	// "https://pub.webtransport.fun"
+)
+
+func getEnv(key, def string) string {
+	if v := os.Getenv(key); v != "" {
+		return v
+	}
+	return def
+}
+
 func main() {
-	// P2P()
-	// WebSocket()
-	// WebTransport()
-	// Auto("https://pub.webtransport.fun")
-	Auto("https://hk.k0s.io:444")
+	// P2P(RELAY)
+	// WebSocket(RELAY)
+	// WebTransport(RELAY)
+	// Auto(RELAY)
+	Auto(RELAY)
 }
 
 func Auto(relayURL string) {
@@ -40,9 +53,9 @@ func Auto(relayURL string) {
 	http.Serve(ln, utils.GinLoggerMiddleware(mux))
 }
 
-func WebSocket() {
+func WebSocket(relayURL string) {
 	ctx := context.TODO()
-	addr := fmt.Sprintf("https://pub.webtransport.fun%s?x-websocket-upgrade=1", Pathname)
+	addr := fmt.Sprintf("%s%s?x-websocket-upgrade=1", relayURL, Pathname)
 	ln, err := websocket.Listen(ctx, addr)
 	if err != nil {
 		println("listen ws failed")
@@ -54,9 +67,9 @@ func WebSocket() {
 	http.Serve(ln, utils.GinLoggerMiddleware(mux))
 }
 
-func WebTransport() {
+func WebTransport(relayURL string) {
 	ctx := context.TODO()
-	addr := fmt.Sprintf("https://hk.k0s.io:444%s?x-webtransport-upgrade=1", Pathname)
+	addr := fmt.Sprintf("%s%s?x-webtransport-upgrade=1", relayURL, Pathname)
 	ln, err := webtransport.Listen(ctx, addr)
 	if err != nil {
 		log.Println("listen wt failed:", err)
@@ -72,11 +85,11 @@ func teapot(w http.ResponseWriter, r *http.Request) {
 	http.Error(w, http.StatusText(418), 418)
 }
 
-func test() {
+func test(relayURL string) {
 	println(os.Getenv("hi"))
 	println("hi")
 	ctx := context.TODO()
-	addr := "wss://ufo.k0s.io?x-websocket-upgrade=1"
+	addr := relayURL + "?x-websocket-upgrade=1"
 	get(addr)
 	wsconn, _, err := ws.Dial(ctx, addr, nil)
 	if err != nil {
