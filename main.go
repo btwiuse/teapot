@@ -19,6 +19,7 @@ import (
 var Pathname = "/teapot"
 
 func main() {
+	// P2P()
 	// WebSocket()
 	// WebTransport()
 	// Auto("https://pub.webtransport.fun")
