@@ -7,14 +7,14 @@ go 1.25.7
 replace github.com/libp2p/go-libp2p => github.com/btwiuse/go-libp2p v0.33.3
 
 require (
-	github.com/btwiuse/wsport v0.0.12
+	github.com/btwiuse/wsport v0.0.13
 	github.com/libp2p/go-libp2p v0.48.0
 )
 
 require (
 	github.com/btwiuse/wsdial v0.1.0
 	github.com/webteleport/utils v0.2.19
-	github.com/webteleport/webteleport v0.5.43-alpha.5
+	github.com/webteleport/webteleport v0.5.43-alpha.6
 )
 
 require (
