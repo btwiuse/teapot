@@ -14,7 +14,7 @@ require (
 require (
 	github.com/btwiuse/wsdial v0.1.0
 	github.com/webteleport/utils v0.2.19
-	github.com/webteleport/webteleport v0.5.43-alpha.4
+	github.com/webteleport/webteleport v0.5.43-alpha.5
 )
 
 require (
